@@ -541,6 +541,75 @@
   .over-to-you textarea::placeholder{ color:rgba(255,255,255,.55); }
   .over-to-you .save-note{ font-size:.78rem; opacity:.7; margin-top:8px; }
 
+  /* Exercise 20.3 multi-line dropdown pickers */
+  .ex65-picker{ position:relative; width:100%; }
+  .ex65-btn{
+    width:100%;
+    min-height:66px;
+    padding:10px 30px 10px 12px;
+    border-radius:6px;
+    border:1.5px solid #cbd5e1;
+    background:#fff;
+    color:var(--ink);
+    font-family:inherit;
+    font-size:0.92rem;
+    line-height:1.45;
+    text-align:left;
+    white-space:normal;
+    word-break:break-word;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    position:relative;
+    transition:border-color .15s, background .15s;
+  }
+  .ex65-btn:hover{ border-color:var(--navy-mid); }
+  .ex65-btn::after{
+    content:"▾";
+    position:absolute;
+    right:10px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#64748b;
+    font-size:0.85rem;
+    pointer-events:none;
+  }
+  .ex65-btn.placeholder{ color:#64748b; }
+  .ex65-btn.correct{ border-color:var(--good); background:var(--good-bg); color:var(--ink); }
+  .ex65-btn.incorrect{ border-color:var(--bad); background:var(--bad-bg); color:var(--ink); }
+  .ex65-menu{
+    position:absolute;
+    left:0;
+    right:0;
+    top:calc(100% + 4px);
+    background:#fff;
+    border:1.5px solid var(--navy-mid);
+    border-radius:6px;
+    box-shadow:0 10px 24px rgba(18,48,74,0.18);
+    z-index:80;
+    padding:4px;
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+  }
+  .ex65-menu[hidden]{ display:none; }
+  .ex65-opt{
+    width:100%;
+    text-align:left;
+    padding:9px 11px;
+    border:none;
+    border-radius:4px;
+    background:transparent;
+    color:var(--ink);
+    font-family:inherit;
+    font-size:0.9rem;
+    line-height:1.4;
+    white-space:normal;
+    cursor:pointer;
+  }
+  .ex65-opt:hover{ background:#eef3f8; }
+  .ex65-opt.selected{ background:var(--navy-soft2); font-weight:600; }
+
   footer{
     margin:60px 0 0; padding:20px 0 80px;
     border-top:1px solid var(--line);
@@ -4041,104 +4110,20 @@
       <h3><span class="exercise-num">20.3</span> Heat-treatment sentences</h3>
       <p class="instructions">Make correct sentences by choosing one option from the middle column and one from the right column. Look at C above to help you. The first one has been done for you.</p>
 
-      <div style="overflow-x:auto; background:#fff; border:1px solid #d2dce5; border-radius:8px; box-shadow:0 3px 12px rgba(18,48,74,0.06); margin:16px 0 20px;">
+      <div style="overflow:visible; background:#fff; border:1px solid #d2dce5; border-radius:8px; box-shadow:0 3px 12px rgba(18,48,74,0.06); margin:16px 0 20px;">
         <table style="width:100%; border-collapse:collapse; font-size:0.93rem;">
           <thead>
             <tr style="background:#f4f7fa; border-bottom:2px solid #d2dce5; color:var(--navy-mid); text-align:left;">
-              <th style="padding:11px 14px; font-family:'Poppins',sans-serif; width:30%;">Process</th>
-              <th style="padding:11px 14px; font-family:'Poppins',sans-serif; width:34%;">Action / Description</th>
-              <th style="padding:11px 14px; font-family:'Poppins',sans-serif; width:36%;">Reason / Result</th>
+              <th style="padding:11px 14px; font-family:'Poppins',sans-serif; width:28%;">Process</th>
+              <th style="padding:11px 14px; font-family:'Poppins',sans-serif; width:35%;">Action / Description</th>
+              <th style="padding:11px 14px; font-family:'Poppins',sans-serif; width:37%;">Reason / Result</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody id="ex65-tbody">
             <tr style="border-bottom:1px solid #eef2f6; background:#f9fbfd;">
-              <td style="padding:11px 14px;"><strong>1</strong> If a metal is precipitation hardened,</td>
-              <td style="padding:11px 14px; color:var(--good); font-weight:600;">it can also be described as age hardened,</td>
-              <td style="padding:11px 14px; color:var(--good); font-weight:600;">because it is heated for a long time.</td>
-            </tr>
-            <tr style="border-bottom:1px solid #eef2f6;">
-              <td style="padding:11px 14px;"><strong>2</strong> When metal is annealed,</td>
-              <td style="padding:11px 14px;">
-                <select id="ex65-m-2" style="width:100%; padding:7px 9px; border-radius:5px; border:1.5px solid #cbd5e1; font-family:inherit; font-size:0.9rem; background:#fff;">
-                  <option value="">&mdash; select &mdash;</option>
-                  <option value="held">it is held at a high temperature for a time,</option>
-                  <option value="gas">it is heated within a gas</option>
-                  <option value="gradual">its temperature is allowed to decrease gradually</option>
-                  <option value="rapid">its temperature is reduced rapidly,</option>
-                </select>
-              </td>
-              <td style="padding:11px 14px;">
-                <select id="ex65-r-2" style="width:100%; padding:7px 9px; border-radius:5px; border:1.5px solid #cbd5e1; font-family:inherit; font-size:0.9rem; background:#fff;">
-                  <option value="">&mdash; select &mdash;</option>
-                  <option value="brittle">making it harder, but more brittle.</option>
-                  <option value="balance">to improve its hardness without reducing its elasticity too much.</option>
-                  <option value="surface">to harden only the metal near the surface.</option>
-                  <option value="elastic">in order to make it more elastic and less brittle.</option>
-                </select>
-              </td>
-            </tr>
-            <tr style="border-bottom:1px solid #eef2f6;">
-              <td style="padding:11px 14px;"><strong>3</strong> If metal is quenched, this means</td>
-              <td style="padding:11px 14px;">
-                <select id="ex65-m-3" style="width:100%; padding:7px 9px; border-radius:5px; border:1.5px solid #cbd5e1; font-family:inherit; font-size:0.9rem; background:#fff;">
-                  <option value="">&mdash; select &mdash;</option>
-                  <option value="held">it is held at a high temperature for a time,</option>
-                  <option value="gas">it is heated within a gas</option>
-                  <option value="gradual">its temperature is allowed to decrease gradually</option>
-                  <option value="rapid">its temperature is reduced rapidly,</option>
-                </select>
-              </td>
-              <td style="padding:11px 14px;">
-                <select id="ex65-r-3" style="width:100%; padding:7px 9px; border-radius:5px; border:1.5px solid #cbd5e1; font-family:inherit; font-size:0.9rem; background:#fff;">
-                  <option value="">&mdash; select &mdash;</option>
-                  <option value="brittle">making it harder, but more brittle.</option>
-                  <option value="balance">to improve its hardness without reducing its elasticity too much.</option>
-                  <option value="surface">to harden only the metal near the surface.</option>
-                  <option value="elastic">in order to make it more elastic and less brittle.</option>
-                </select>
-              </td>
-            </tr>
-            <tr style="border-bottom:1px solid #eef2f6;">
-              <td style="padding:11px 14px;"><strong>4</strong> When a metal is tempered,</td>
-              <td style="padding:11px 14px;">
-                <select id="ex65-m-4" style="width:100%; padding:7px 9px; border-radius:5px; border:1.5px solid #cbd5e1; font-family:inherit; font-size:0.9rem; background:#fff;">
-                  <option value="">&mdash; select &mdash;</option>
-                  <option value="held">it is held at a high temperature for a time,</option>
-                  <option value="gas">it is heated within a gas</option>
-                  <option value="gradual">its temperature is allowed to decrease gradually</option>
-                  <option value="rapid">its temperature is reduced rapidly,</option>
-                </select>
-              </td>
-              <td style="padding:11px 14px;">
-                <select id="ex65-r-4" style="width:100%; padding:7px 9px; border-radius:5px; border:1.5px solid #cbd5e1; font-family:inherit; font-size:0.9rem; background:#fff;">
-                  <option value="">&mdash; select &mdash;</option>
-                  <option value="brittle">making it harder, but more brittle.</option>
-                  <option value="balance">to improve its hardness without reducing its elasticity too much.</option>
-                  <option value="surface">to harden only the metal near the surface.</option>
-                  <option value="elastic">in order to make it more elastic and less brittle.</option>
-                </select>
-              </td>
-            </tr>
-            <tr>
-              <td style="padding:11px 14px;"><strong>5</strong> If a metal is case hardened,</td>
-              <td style="padding:11px 14px;">
-                <select id="ex65-m-5" style="width:100%; padding:7px 9px; border-radius:5px; border:1.5px solid #cbd5e1; font-family:inherit; font-size:0.9rem; background:#fff;">
-                  <option value="">&mdash; select &mdash;</option>
-                  <option value="held">it is held at a high temperature for a time,</option>
-                  <option value="gas">it is heated within a gas</option>
-                  <option value="gradual">its temperature is allowed to decrease gradually</option>
-                  <option value="rapid">its temperature is reduced rapidly,</option>
-                </select>
-              </td>
-              <td style="padding:11px 14px;">
-                <select id="ex65-r-5" style="width:100%; padding:7px 9px; border-radius:5px; border:1.5px solid #cbd5e1; font-family:inherit; font-size:0.9rem; background:#fff;">
-                  <option value="">&mdash; select &mdash;</option>
-                  <option value="brittle">making it harder, but more brittle.</option>
-                  <option value="balance">to improve its hardness without reducing its elasticity too much.</option>
-                  <option value="surface">to harden only the metal near the surface.</option>
-                  <option value="elastic">in order to make it more elastic and less brittle.</option>
-                </select>
-              </td>
+              <td style="padding:12px 14px;"><strong>1</strong> If a metal is precipitation hardened,</td>
+              <td style="padding:12px 14px; color:var(--good); font-weight:600;">it can also be described as age hardened,</td>
+              <td style="padding:12px 14px; color:var(--good); font-weight:600;">because it is heated for a long time.</td>
             </tr>
           </tbody>
         </table>
@@ -5959,28 +5944,137 @@
     }
   }
 
-  // Exercise 20.3 (Unit 20) 3-column sentence builder logic
-  function checkEx65(){
-    const ans = {
-      2: { m: 'gradual', r: 'elastic' },
-      3: { m: 'rapid',   r: 'brittle' },
-      4: { m: 'held',    r: 'balance' },
-      5: { m: 'gas',     r: 'surface' }
+  // Exercise 20.3 (Unit 20) 3-column sentence builder with wrapping multi-line pickers
+  const EX65_CFG = {
+    midOpts: [
+      { value: 'held',    label: 'it is held at a high temperature for a time,' },
+      { value: 'gas',     label: 'it is heated within a gas' },
+      { value: 'gradual', label: 'its temperature is allowed to decrease gradually' },
+      { value: 'rapid',   label: 'its temperature is reduced rapidly,' }
+    ],
+    rightOpts: [
+      { value: 'brittle', label: 'making it harder, but more brittle.' },
+      { value: 'balance', label: 'to improve its hardness without reducing its elasticity too much.' },
+      { value: 'surface', label: 'to harden only the metal near the surface.' },
+      { value: 'elastic', label: 'in order to make it more elastic and less brittle.' }
+    ],
+    rows: [
+      { num: 2, starter: 'When metal is annealed,',         m: 'gradual', r: 'elastic' },
+      { num: 3, starter: 'If metal is quenched, this means', m: 'rapid',   r: 'brittle' },
+      { num: 4, starter: 'When a metal is tempered,',        m: 'held',    r: 'balance' },
+      { num: 5, starter: 'If a metal is case hardened,',     m: 'gas',     r: 'surface' }
+    ]
+  };
+
+  function closeAllEx65Menus(exceptPicker){
+    document.querySelectorAll('#ex65 .ex65-menu').forEach(menu => {
+      if(!exceptPicker || !exceptPicker.contains(menu)) menu.hidden = true;
+    });
+  }
+
+  function makeEx65Picker(id, opts){
+    const wrap = document.createElement('div');
+    wrap.className = 'ex65-picker';
+    wrap.id = id;
+    wrap.dataset.value = '';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ex65-btn placeholder';
+    btn.textContent = '— select —';
+
+    const menu = document.createElement('div');
+    menu.className = 'ex65-menu';
+    menu.hidden = true;
+
+    opts.forEach(opt => {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'ex65-opt';
+      item.dataset.value = opt.value;
+      item.textContent = opt.label;
+      item.onclick = (e) => {
+        e.stopPropagation();
+        wrap.dataset.value = opt.value;
+        btn.textContent = opt.label;
+        btn.classList.remove('placeholder', 'correct', 'incorrect');
+        menu.querySelectorAll('.ex65-opt').forEach(o => o.classList.toggle('selected', o.dataset.value === opt.value));
+        menu.hidden = true;
+      };
+      menu.appendChild(item);
+    });
+
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      closeAllEx65Menus(wrap);
+      menu.hidden = !willOpen;
     };
+
+    wrap.appendChild(btn);
+    wrap.appendChild(menu);
+    return wrap;
+  }
+
+  (function buildEx65(){
+    const tbody = document.getElementById('ex65-tbody');
+    if(!tbody) return;
+    EX65_CFG.rows.forEach((row, idx) => {
+      const tr = document.createElement('tr');
+      if(idx < EX65_CFG.rows.length - 1) tr.style.borderBottom = '1px solid #eef2f6';
+
+      const td1 = document.createElement('td');
+      td1.style.padding = '12px 14px';
+      td1.innerHTML = '<strong>' + row.num + '</strong> ' + row.starter;
+
+      const td2 = document.createElement('td');
+      td2.style.padding = '10px 12px';
+      td2.appendChild(makeEx65Picker('ex65-m-' + row.num, EX65_CFG.midOpts));
+
+      const td3 = document.createElement('td');
+      td3.style.padding = '10px 12px';
+      td3.appendChild(makeEx65Picker('ex65-r-' + row.num, EX65_CFG.rightOpts));
+
+      tr.appendChild(td1);
+      tr.appendChild(td2);
+      tr.appendChild(td3);
+      tbody.appendChild(tr);
+    });
+    document.addEventListener('click', () => closeAllEx65Menus(null));
+  })();
+
+  function setEx65PickerValue(picker, val, opts, stateClass){
+    if(!picker) return;
+    const btn = picker.querySelector('.ex65-btn');
+    const menu = picker.querySelector('.ex65-menu');
+    picker.dataset.value = val || '';
+    const found = opts.find(o => o.value === val);
+    btn.textContent = found ? found.label : '— select —';
+    btn.classList.remove('placeholder', 'correct', 'incorrect');
+    if(!found) btn.classList.add('placeholder');
+    if(stateClass) btn.classList.add(stateClass);
+    if(menu){
+      menu.querySelectorAll('.ex65-opt').forEach(o => o.classList.toggle('selected', o.dataset.value === val));
+      menu.hidden = true;
+    }
+  }
+
+  function checkEx65(){
     let correct = 0;
-    Object.keys(ans).forEach(rowNum => {
-      const mSel = document.getElementById('ex65-m-' + rowNum);
-      const rSel = document.getElementById('ex65-r-' + rowNum);
-      [mSel, rSel].forEach((sel, idx) => {
-        if(!sel) return;
-        const expected = idx === 0 ? ans[rowNum].m : ans[rowNum].r;
-        if(sel.value === expected){
-          sel.style.borderColor = 'var(--good)';
-          sel.style.background = 'var(--good-bg)';
+    EX65_CFG.rows.forEach(row => {
+      [
+        { id: 'ex65-m-' + row.num, expected: row.m },
+        { id: 'ex65-r-' + row.num, expected: row.r }
+      ].forEach(({ id, expected }) => {
+        const picker = document.getElementById(id);
+        if(!picker) return;
+        const btn = picker.querySelector('.ex65-btn');
+        btn.classList.remove('correct', 'incorrect');
+        if(picker.dataset.value === expected){
+          btn.classList.add('correct');
           correct++;
         } else {
-          sel.style.borderColor = 'var(--bad)';
-          sel.style.background = 'var(--bad-bg)';
+          btn.classList.add('incorrect');
         }
       });
     });
@@ -5992,17 +6086,9 @@
   }
 
   function revealEx65(){
-    const ans = {
-      2: { m: 'gradual', r: 'elastic' },
-      3: { m: 'rapid',   r: 'brittle' },
-      4: { m: 'held',    r: 'balance' },
-      5: { m: 'gas',     r: 'surface' }
-    };
-    Object.keys(ans).forEach(rowNum => {
-      const mSel = document.getElementById('ex65-m-' + rowNum);
-      const rSel = document.getElementById('ex65-r-' + rowNum);
-      if(mSel){ mSel.value = ans[rowNum].m; mSel.style.borderColor = 'var(--good)'; mSel.style.background = 'var(--good-bg)'; }
-      if(rSel){ rSel.value = ans[rowNum].r; rSel.style.borderColor = 'var(--good)'; rSel.style.background = 'var(--good-bg)'; }
+    EX65_CFG.rows.forEach(row => {
+      setEx65PickerValue(document.getElementById('ex65-m-' + row.num), row.m, EX65_CFG.midOpts, 'correct');
+      setEx65PickerValue(document.getElementById('ex65-r-' + row.num), row.r, EX65_CFG.rightOpts, 'correct');
     });
     const scoreEl = document.getElementById('ex65-score');
     if(scoreEl){
@@ -6012,15 +6098,9 @@
   }
 
   function resetEx65(){
-    [2, 3, 4, 5].forEach(rowNum => {
-      ['m', 'r'].forEach(col => {
-        const sel = document.getElementById('ex65-' + col + '-' + rowNum);
-        if(sel){
-          sel.value = '';
-          sel.style.borderColor = '#cbd5e1';
-          sel.style.background = '#fff';
-        }
-      });
+    EX65_CFG.rows.forEach(row => {
+      setEx65PickerValue(document.getElementById('ex65-m-' + row.num), '', EX65_CFG.midOpts, null);
+      setEx65PickerValue(document.getElementById('ex65-r-' + row.num), '', EX65_CFG.rightOpts, null);
     });
     const scoreEl = document.getElementById('ex65-score');
     if(scoreEl){
